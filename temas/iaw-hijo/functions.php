@@ -24,3 +24,8 @@ function iaw_hijo_parent_theme_enqueue_styles() {
 
 // Permitir peticiones HTTP a IPs locales/LAN del aula para el bloque RSS de la pareja
 add_filter( 'http_request_host_is_external', '__return_true' );
+
+// Mantener rutas relativas (/feed/) intactas en el bloque Iconos sociales (WP core antepone https://)
+add_filter( 'render_block_core/social-link', function ( $block_content ) {
+	return str_replace( 'href="https:///', 'href="/', $block_content );
+} );
